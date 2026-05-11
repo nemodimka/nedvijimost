@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жылжымайтын мүлік агенттігі — Қонақ терезесі</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef4fb, #f8fbff);
+      color: #1f2937;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #123461, #1a4b88);
+      color: white;
+      padding: 24px 18px;
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .guest-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .guest-box h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .guest-box p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu button {
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background: white;
+      color: #173a70;
+      transform: translateX(4px);
+      font-weight: 600;
+    }
+
+    .main {
+      padding: 24px;
+    }
+
+    .topbar {
+      background: white;
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .topbar h1 {
+      font-size: 30px;
+      color: #173a70;
+    }
+
+    .topbar p {
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .system-badge {
+      background: #fff7ed;
+      color: #c2410c;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .auth-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid #dbe6f4;
+      cursor: pointer;
+      min-width: 210px;
+    }
+
+    .auth-trigger img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .auth-trigger .name {
+      font-weight: 700;
+      color: #173a70;
+      font-size: 14px;
+    }
+
+    .auth-trigger .role {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .auth-menu {
+      position: absolute;
+      top: 72px;
+      right: 0;
+      width: 230px;
+      background: white;
+      border: 1px solid #e2ebf7;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      display: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .auth-menu.show {
+      display: block;
+    }
+
+    .auth-menu button {
+      width: 100%;
+      border: none;
+      background: white;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .auth-menu button:hover {
+      background: #f8fbff;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e5edf7;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      color: #173a70;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #64748b;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-image {
+      min-height: 340px;
+      border-radius: 22px;
+      background:
+        linear-gradient(rgba(15,23,42,0.18), rgba(15,23,42,0.1)),
+        url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #173a70;
+      margin-bottom: 16px;
+    }
+
+    .muted {
+      color: #64748b;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .stat-card h3 {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-card .num {
+      font-size: 34px;
+      color: #173a70;
+      font-weight: 700;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .filter-box {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #cfd9e6;
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e5edf7;
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-body {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .property-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 24px;
+      color: #111827;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-light {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #dbe3ef;
+    }
+
+    .btn-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .btn-warning {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 16px;
+      border-radius: 16px;
+      margin-top: 18px;
+      color: #1e3a8a;
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #173a70;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 1001;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(620px, 92vw);
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+
+    .modal h3 {
+      color: #173a70;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .modal p {
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .modal .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chat-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      color: white;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32);
+      cursor: pointer;
+      font-size: 22px;
+      z-index: 1200;
+    }
+
+    .chat-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 88px;
+      width: min(380px, calc(100vw - 36px));
+      height: 520px;
+      background: white;
+      border: 1px solid #e2ebf7;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      display: none;
+      z-index: 1200;
+    }
+
+    .chat-panel.show {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .chat-head {
+      padding: 14px 14px;
+      background: #f8fbff;
+      border-bottom: 1px solid #e2ebf7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-head b {
+      color: #173a70;
+    }
+
+    .chat-close {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      color: #475569;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .chat-close:hover {
+      background: #eef4fb;
+    }
+
+    .chat-body {
+      padding: 14px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      line-height: 1.45;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.bot {
+      background: #f1f5ff;
+      color: #173a70;
+      border: 1px solid #dbe6f4;
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: #2563eb;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .chat-foot {
+      padding: 12px;
+      border-top: 1px solid #e2ebf7;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid #cfd9e6;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .chat-send {
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .chat-send:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 1250px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4, .grid-3, .grid-2, .hero, .filter-box {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .top-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">Жылжымайтын мүлік агенттігі<br>Қонақ терезесі</div>
+
+      <div class="guest-box">
+        <h3>Қонақ режимі</h3>
+        <p>Каталог пен объектілерді қарау қолжетімді</p>
+      </div>
+
+      <div class="menu">
+        <button class="active" onclick="showPage('dashboard', this)">🏠 Басты бет</button>
+        <button onclick="showPage('catalog', this)">🏢 Каталог</button>
+        <button onclick="showPage('details', this)">📄 Мүлік туралы ақпарат</button>
+        <button onclick="showLoginModal(this)">🔐 Кіру / Тіркелу</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Қонақ терезесі</h1>
+          <p>Мүлікті қарау, іздеу және жүйенің мүмкіндіктерімен танысу бөлімі</p>
+        </div>
+
+        <div class="top-right">
+          <div class="system-badge">● Шектеулі қолжетімділік</div>
+
+          <div style="position: relative;">
+            <div class="auth-trigger" onclick="toggleAuthMenu()">
+              <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="">
+              <div>
+                <div class="name">Кіру / Тіркелу</div>
+                <div class="role">Қонақ режимі</div>
+              </div>
+            </div>
+
+            <div class="auth-menu" id="authMenu">
+              <button onclick="showLoginModal()">🔐 Кіру</button>
+              <button onclick="switchToRegisterDirect()">📝 Тіркелу</button>
+              <button onclick="showPageByIndex('catalog', 1)">🏢 Каталогқа өту</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="dashboard" class="page active">
+        <div class="card hero">
+          <div>
+            <h2>Жылжымайтын мүлікті онлайн қарау платформасы</h2>
+            <p>
+              Қонақ ретінде сіз жүйедегі қолжетімді объектілерді қарай аласыз,
+              олардың толық сипаттамасын көре аласыз және тіркелгеннен кейін
+              өтінім қалдыру мүмкіндігіне ие боласыз.
+            </p>
+            <button class="btn btn-primary" onclick="showPageByIndex('catalog', 1)">Каталогқа өту</button>
+            <button class="btn btn-light" onclick="showLoginModal()">Кіру</button>
+          </div>
+          <div class="hero-image"></div>
+        </div>
+
+        <div class="grid grid-4" style="margin-top:18px;">
+          <div class="card stat-card">
+            <h3>Қолжетімді объектілер</h3>
+            <div class="num">248</div>
+            <div class="mini-row"><span>Жаңартылды</span><span>↑ 8%</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Пәтерлер</h3>
+            <div class="num">96</div>
+            <div class="mini-row"><span>Сұраныс жоғары</span><span>TOP</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Үйлер</h3>
+            <div class="num">74</div>
+            <div class="mini-row"><span>Қала сыртында</span><span>↑</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Коммерциялық нысандар</h3>
+            <div class="num">46</div>
+            <div class="mini-row"><span>Табысты сегмент</span><span>₸</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:18px;">
+          <div class="card">
+            <h2 class="section-title">Неге тіркелу керек?</h2>
+            <div class="muted">
+              <p style="margin-bottom: 10px;">• Таңдаулы объектілер тізімін жүргізуге болады.</p>
+              <p style="margin-bottom: 10px;">• Қалаған мүлікке онлайн өтінім қалдыру мүмкіндігі ашылады.</p>
+              <p style="margin-bottom: 10px;">• Жеке кабинетте барлық өтінімдер сақталады.</p>
+              <p>• Жүйе ұсыныстарды пайдаланушының қызығушылығына сай көрсетеді.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Қысқаша шолу</h2>
+            <div class="muted">
+              <p style="margin-bottom: 10px;">Платформада сату және жалға беру бойынша объектілер ұсынылған.</p>
+              <p style="margin-bottom: 10px;">Ең белсенді аудандар: Бостандық, Алмалы және Медеу.</p>
+              <p style="margin-bottom: 10px;">Қазіргі таңда ең көп қаралатын санат — 2 бөлмелі пәтерлер.</p>
+              <p>Жүйеге кіргеннен кейін объектілерді сақтап, өтінім жіберуге болады.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="page">
+        <div class="card">
+          <h2 class="section-title">Мүлік каталогы</h2>
+
+          <div class="filter-box">
+            <input id="searchInput" class="form-control" placeholder="Объект атауы немесе аудан бойынша іздеу">
+            <select id="typeFilter" class="form-control">
+              <option value="all">Барлығы</option>
+              <option value="Пәтер">Пәтер</option>
+              <option value="Үй">Үй</option>
+              <option value="Коммерциялық нысан">Коммерциялық нысан</option>
+            </select>
+            <select id="statusFilter" class="form-control">
+              <option value="all">Кез келген статус</option>
+              <option value="Сатылады">Сатылады</option>
+              <option value="Жалға беріледі">Жалға беріледі</option>
+              <option value="Коммерциялық нысан">Коммерциялық нысан</option>
+            </select>
+            <button class="btn btn-primary" onclick="filterProperties()">Іздеу</button>
+          </div>
+
+          <div class="grid grid-3" id="catalogList">
+            <div class="property-card" data-id="1" data-title="2 бөлмелі пәтер" data-type="Пәтер" data-status="Сатылады" data-address="Алматы, Алмалы ауданы" data-price="38 500 000 ₸" data-area="56 м²" data-rooms="2" data-desc="Жақсы жөндеуден өткен, қала орталығына жақын.">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Сатылады</div>
+                <div class="property-title">2 бөлмелі пәтер</div>
+                <p class="muted">Алматы, Алмалы ауданы • 56 м² • 2 бөлме</p>
+                <div class="price">38 500 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-warning" onclick="showLoginModal()">Өтінім беру</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="property-card" data-id="2" data-title="Жеке тұрғын үй" data-type="Үй" data-status="Сатылады" data-address="Алматы, Наурызбай ауданы" data-price="74 000 000 ₸" data-area="142 м²" data-rooms="5" data-desc="Кең ауласы бар, отбасылық үй.">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Сатылады</div>
+                <div class="property-title">Жеке тұрғын үй</div>
+                <p class="muted">Алматы, Наурызбай ауданы • 142 м² • 5 бөлме</p>
+                <div class="price">74 000 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-warning" onclick="showLoginModal()">Өтінім беру</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="property-card" data-id="3" data-title="Кеңсе ғимараты" data-type="Коммерциялық нысан" data-status="Коммерциялық нысан" data-address="Алматы, Медеу ауданы" data-price="95 000 000 ₸" data-area="180 м²" data-rooms="6" data-desc="Бизнеске арналған коммерциялық кеңістік.">
+              <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Коммерциялық нысан</div>
+                <div class="property-title">Кеңсе ғимараты</div>
+                <p class="muted">Алматы, Медеу ауданы • 180 м² • 6 бөлме</p>
+                <div class="price">95 000 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-warning" onclick="showLoginModal()">Өтінім беру</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" class="page">
+        <div class="grid grid-2">
+          <div class="card">
+            <img id="detailsImage" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" alt="" style="width:100%; height:360px; object-fit:cover; border-radius:18px; margin-bottom:18px;">
+            <div class="badge" id="detailsStatus">Сатылады</div>
+            <h2 class="section-title" id="detailsTitle">2 бөлмелі пәтер</h2>
+            <p class="muted" id="detailsInfo">Алматы, Алмалы ауданы • 56 м² • 2 бөлме</p>
+            <div class="price" id="detailsPrice">38 500 000 ₸</div>
+            <p class="muted" id="detailsDesc" style="margin-top:14px;">
+              Жақсы жөндеуден өткен, қала орталығына жақын.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Қонаққа қолжетімді мүмкіндіктер</h2>
+            <p class="muted">
+              Қонақ ретінде сіз мүлік туралы толық ақпаратты көре аласыз, бірақ
+              өтінім жіберу, таңдаулыларға сақтау және жеке кабинетке кіру үшін
+              жүйеге тіркелу қажет.
+            </p>
+
+            <div class="info-box">
+              Жүйенің толық мүмкіндіктерін пайдалану үшін алдымен аккаунтқа кіру немесе
+              жаңа тіркелгі ашу қажет. Тіркелген қолданушы таңдаулы мүліктер тізімін
+              жүргізіп, онлайн өтінім жібере алады.
+            </div>
+
+            <div class="property-actions" style="margin-top: 20px;">
+              <button class="btn btn-primary" onclick="showLoginModal()">Кіру</button>
+              <button class="btn btn-light" onclick="switchToRegisterDirect()">Тіркелу</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="AI чат-бот">💬</button>
+  <div class="chat-panel" id="chatPanel" aria-label="AI чат-бот">
+    <div class="chat-head">
+      <div>
+        <b>AI көмекші</b>
+        <div class="muted" style="font-size:12px; margin-top:2px;">Сұраңыз: «Алматыда 20 млн-ға дейін пәтер бар ма?»</div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()" title="Жабу">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-foot">
+      <input class="chat-input" id="chatInput" placeholder="Хабарлама..." />
+      <button class="chat-send" id="chatSend" onclick="sendChat()">Жіберу</button>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Кіру</h3>
+
+      <div id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input id="loginEmail" class="form-control" placeholder="example@mail.kz">
+        </div>
+
+        <div class="form-group">
+          <label>Құпия сөз</label>
+          <input id="loginPassword" type="password" class="form-control" placeholder="••••••">
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="login()">Кіру</button>
+          <button class="btn btn-light" onclick="switchToRegister()">Тіркелу</button>
+        </div>
+      </div>
+
+      <div id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label>Аты-жөні</label>
+          <input id="regName" class="form-control" placeholder="Атыңыз">
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input id="regEmail" class="form-control" placeholder="example@mail.kz">
+        </div>
+
+        <div class="form-group">
+          <label>Құпия сөз</label>
+          <input id="regPassword" type="password" class="form-control" placeholder="••••••">
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-success" onclick="register()">Тіркелу</button>
+          <button class="btn btn-light" onclick="switchToLogin()">Кіру</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-light" onclick="closeModal()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || 'request_failed');
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    function formatPriceKzt(price) {
+      const n = Number(price);
+      if (!Number.isFinite(n)) return String(price || '');
+      return n.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+    }
+
+    function renderCatalog(items) {
+      const container = document.getElementById('catalogList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        container.innerHTML = '<p class="muted">Сәйкес объектілер табылмады.</p>';
+        return;
+      }
+
+      items.forEach((p) => {
+        const img = (p.images && p.images[0]) ? p.images[0] : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80';
+        const areaTxt = p.area_m2 ? `${p.area_m2} м²` : '';
+        const roomsTxt = p.rooms ? `${p.rooms} бөлме` : '';
+        const info = [p.address || '', areaTxt, roomsTxt].filter(Boolean).join(' • ');
+        const priceTxt = formatPriceKzt(p.price);
+
+        const card = document.createElement('div');
+        card.className = 'property-card';
+        card.dataset.id = p.id;
+        card.dataset.title = p.title || '';
+        card.dataset.type = p.type || '';
+        card.dataset.status = p.status || '';
+        card.dataset.address = p.address || '';
+        card.dataset.price = priceTxt;
+        card.dataset.area = areaTxt;
+        card.dataset.rooms = String(p.rooms || '');
+        card.dataset.desc = p.description || '';
+        card.innerHTML = `
+          <img src="${img}" alt="">
+          <div class="property-body">
+            <div class="badge">${p.status || ''}</div>
+            <div class="property-title">${p.title || ''}</div>
+            <p class="muted">${info}</p>
+            <div class="price">${priceTxt}</div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+              <button class="btn btn-warning" onclick="showLoginModal()">Өтінім беру</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function loadCatalog() {
+      const search = document.getElementById('searchInput')?.value?.trim() || '';
+      const type = document.getElementById('typeFilter')?.value || 'all';
+      const status = document.getElementById('statusFilter')?.value || 'all';
+
+      const params = new URLSearchParams();
+      if (search) params.set('q', search);
+      if (type && type !== 'all') params.set('type', type);
+      if (status && status !== 'all') params.set('status', status);
+
+      api('/api/properties?' + params.toString())
+        .then(({ items }) => renderCatalog(items || []))
+        .catch(() => {
+          const container = document.getElementById('catalogList');
+          if (container) container.innerHTML = '<p class="muted">Каталогты жүктеу сәтсіз.</p>';
+        });
+    }
+
+    function toggleChat() {
+      const panel = document.getElementById('chatPanel');
+      panel.classList.toggle('show');
+      if (panel.classList.contains('show')) {
+        ensureChatHello();
+        setTimeout(() => document.getElementById('chatInput')?.focus(), 50);
+      }
+    }
+
+    function appendChat(role, text) {
+      const body = document.getElementById('chatBody');
+      const msg = document.createElement('div');
+      msg.className = `chat-msg ${role}`;
+      msg.textContent = text;
+      body.appendChild(msg);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function ensureChatHello() {
+      const body = document.getElementById('chatBody');
+      if (!body || body.dataset.inited === '1') return;
+      body.dataset.inited = '1';
+      appendChat('bot', 'Сәлем! Мен AI көмекші.\nМысалы: «Алматыда 20 млн-ға дейін пәтер бар ма?» немесе «квартиры до 30 млн в Алматы».');
+    }
+
+    function setChatSending(isSending) {
+      const btn = document.getElementById('chatSend');
+      const input = document.getElementById('chatInput');
+      if (btn) btn.disabled = !!isSending;
+      if (input) input.disabled = !!isSending;
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      appendChat('user', text);
+      if (input) input.value = '';
+      setChatSending(true);
+
+      api('/api/chat', { method: 'POST', body: JSON.stringify({ text }) })
+        .then((resp) => {
+          appendChat('bot', resp?.text || '...'); 
+        })
+        .catch(() => {
+          appendChat('bot', 'Кешіріңіз, қате шықты. Кейінірек қайталап көріңіз.');
+        })
+        .finally(() => setChatSending(false));
+    }
+
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.menu button').forEach(button => button.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      closeAuthMenu();
+    }
+
+    function showPageByIndex(pageId, menuIndex) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.menu button').forEach(button => button.classList.remove('active'));
+      if (document.querySelectorAll('.menu button')[menuIndex]) {
+        document.querySelectorAll('.menu button')[menuIndex].classList.add('active');
+      }
+
+      closeAuthMenu();
+    }
+
+    function toggleAuthMenu() {
+      document.getElementById('authMenu').classList.toggle('show');
+    }
+
+    function closeAuthMenu() {
+      document.getElementById('authMenu').classList.remove('show');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+    }
+
+    function showLoginModal(btn) {
+      document.getElementById('modalTitle').textContent = 'Кіру';
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('modalBackdrop').classList.add('show');
+
+      if (btn) {
+        document.querySelectorAll('.menu button').forEach(button => button.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      closeAuthMenu();
+    }
+
+    function switchToRegister() {
+      document.getElementById('modalTitle').textContent = 'Тіркелу';
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    }
+
+    function switchToLogin() {
+      document.getElementById('modalTitle').textContent = 'Кіру';
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registerForm').style.display = 'none';
+    }
+
+    function switchToRegisterDirect() {
+      document.getElementById('modalBackdrop').classList.add('show');
+      switchToRegister();
+      closeAuthMenu();
+    }
+
+    function register() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+
+      if (!name || !email || !password) {
+        showToast('Барлық өрістерді толтырыңыз');
+        return;
+      }
+      api('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ name, email, password })
+      })
+        .then(() => {
+          showToast('Тіркелу сәтті аяқталды');
+          setTimeout(() => {
+            window.location.href = 'user.html';
+          }, 700);
+        })
+        .catch(() => showToast('Тіркелу сәтсіз. Email бос емес болуы мүмкін'));
+    }
+
+    function login() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!email || !password) {
+        showToast('Email мен парольді толтырыңыз');
+        return;
+      }
+      api('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      })
+        .then(({ user }) => {
+          if (user?.role === 'admin') {
+            showToast('Администратор ретінде кірдіңіз');
+            setTimeout(() => (window.location.href = 'admin.html'), 700);
+            return;
+          }
+          showToast('Сәтті кірдіңіз');
+          setTimeout(() => (window.location.href = 'user.html'), 700);
+        })
+        .catch(() => showToast('Email немесе пароль қате'));
+    }
+
+    function openDetailsFromCard(button) {
+      const card = button.closest('.property-card');
+
+      document.getElementById('detailsImage').src = card.querySelector('img').src;
+      document.getElementById('detailsStatus').textContent = card.dataset.status;
+      document.getElementById('detailsTitle').textContent = card.dataset.title;
+      document.getElementById('detailsInfo').textContent = `${card.dataset.address} • ${card.dataset.area} • ${card.dataset.rooms} бөлме`;
+      document.getElementById('detailsPrice').textContent = card.dataset.price;
+      document.getElementById('detailsDesc').textContent = card.dataset.desc;
+
+      showPageByIndex('details', 2);
+    }
+
+    function filterProperties() {
+      loadCatalog();
+      showToast('Іздеу нәтижелері жаңартылды');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('click', function(e) {
+      const trigger = document.querySelector('.auth-trigger');
+      const menu = document.getElementById('authMenu');
+      if (trigger && menu && !trigger.contains(e.target) && !menu.contains(e.target)) {
+        closeAuthMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      const panel = document.getElementById('chatPanel');
+      if (!panel?.classList.contains('show')) return;
+      if (e.key === 'Escape') {
+        toggleChat();
+        return;
+      }
+      if (e.key === 'Enter' && document.activeElement === document.getElementById('chatInput')) {
+        sendChat();
+      }
+    });
+
+    // initial load
+    window.addEventListener('load', () => {
+      loadCatalog();
+    });
+  </script>
+</body>
+</html>

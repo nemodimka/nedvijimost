@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жылжымайтын мүлік агенттігі — Қолданушы панелі</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef4fb, #f8fbff);
+      color: #1f2937;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #123461, #1a4b88);
+      color: white;
+      padding: 24px 18px;
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .user-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .user-box h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .user-box p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu button {
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background: white;
+      color: #173a70;
+      transform: translateX(4px);
+      font-weight: 600;
+    }
+
+    .main {
+      padding: 24px;
+    }
+
+    .topbar {
+      background: white;
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .topbar h1 {
+      font-size: 30px;
+      color: #173a70;
+    }
+
+    .topbar p {
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .system-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid #dbe6f4;
+      cursor: pointer;
+      min-width: 200px;
+    }
+
+    .profile-trigger img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .profile-trigger .name {
+      font-weight: 700;
+      color: #173a70;
+      font-size: 14px;
+    }
+
+    .profile-trigger .role {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .profile-menu {
+      position: absolute;
+      top: 72px;
+      right: 0;
+      width: 230px;
+      background: white;
+      border: 1px solid #e2ebf7;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      display: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .profile-menu.show {
+      display: block;
+    }
+
+    .profile-menu button {
+      width: 100%;
+      border: none;
+      background: white;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .profile-menu button:hover {
+      background: #f8fbff;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e5edf7;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      color: #173a70;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #64748b;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-image {
+      min-height: 340px;
+      border-radius: 22px;
+      background:
+        linear-gradient(rgba(15,23,42,0.18), rgba(15,23,42,0.1)),
+        url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #173a70;
+      margin-bottom: 16px;
+    }
+
+    .muted {
+      color: #64748b;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .stat-card h3 {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-card .num {
+      font-size: 34px;
+      color: #173a70;
+      font-weight: 700;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .filter-box {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #cfd9e6;
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e5edf7;
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-body {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .property-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 24px;
+      color: #111827;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-light {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #dbe3ef;
+    }
+
+    .btn-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 15px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5edf7;
+      font-size: 14px;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #173a70;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-review {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-wait {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .profile-box {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #eaf2ff;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.08);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #173a70;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 1001;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(620px, 92vw);
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+
+    .modal h3 {
+      color: #173a70;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .modal p {
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .modal .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1250px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4, .grid-3, .grid-2, .profile-box, .hero, .filter-box {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .top-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">Жылжымайтын мүлік агенттігі<br>Қолданушы панелі</div>
+
+      <div class="user-box">
+        <h3 id="sidebarUserName">Қолданушы</h3>
+        <p>Жеке кабинетке сәтті кірдіңіз</p>
+      </div>
+
+      <div class="menu">
+        <button class="active" onclick="showPage('dashboard', this)">🏠 Дашборд</button>
+        <button onclick="showPage('catalog', this)">🏢 Каталог</button>
+        <button onclick="showPage('details', this)">📄 Мүлік туралы ақпарат</button>
+        <button onclick="showPage('favorites', this)">⭐ Таңдаулылар</button>
+        <button onclick="showPage('applications', this)">📋 Менің өтінімдерім</button>
+        <button onclick="showPage('profile', this)">👤 Профиль</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>Қолданушы терезесі</h1>
+          <p>Мүлікті іздеу, қарау, таңдаулыларға қосу және өтінім жіберу бөлімі</p>
+        </div>
+
+        <div class="top-right">
+          <div class="system-badge">● Қолданушы режимі</div>
+
+          <div style="position: relative;">
+            <div class="profile-trigger" onclick="toggleProfileMenu()">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="">
+              <div>
+                <div class="name" id="topUserName">Қолданушы</div>
+                <div class="role">Пайдаланушы</div>
+              </div>
+            </div>
+
+            <div class="profile-menu" id="profileMenu">
+              <button onclick="showProfilePage()">👤 Профильді ашу</button>
+              <button onclick="showPageByIndex('favorites', 3)">⭐ Таңдаулылар</button>
+              <button onclick="showPageByIndex('applications', 4)">📋 Өтінімдер</button>
+              <button onclick="logout()">🚪 Шығу</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="dashboard" class="page active">
+        <div class="card hero">
+          <div>
+            <h2>Жылжымайтын мүлікті ыңғайлы іздеу платформасы</h2>
+            <p>
+              Бұл бөлімде қолданушы жылжымайтын мүлік объектілерін іздей алады,
+              толық ақпаратын көреді, таңдаулыларға қосады және өз өтінімдерін басқарады.
+            </p>
+            <button class="btn btn-primary" onclick="showPageByIndex('catalog', 1)">Каталогқа өту</button>
+            <button class="btn btn-light" onclick="showPageByIndex('favorites', 3)">Таңдаулылар</button>
+          </div>
+          <div class="hero-image"></div>
+        </div>
+
+        <div class="grid grid-4" style="margin-top:18px;">
+          <div class="card stat-card">
+            <h3>Қолжетімді объектілер</h3>
+            <div class="num">248</div>
+            <div class="mini-row"><span>Жаңа +12</span><span>↑ 8%</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Таңдаулылар</h3>
+            <div class="num" id="favCount">0</div>
+            <div class="mini-row"><span>Жеке тізім</span><span>Белсенді</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Өтінімдер</h3>
+            <div class="num" id="appCount">0</div>
+            <div class="mini-row"><span>Жіберілгендер</span><span>Жаңартылды</span></div>
+          </div>
+          <div class="card stat-card">
+            <h3>Ұсынылған объектілер</h3>
+            <div class="num">9</div>
+            <div class="mini-row"><span>Сізге лайық</span><span>AI таңдау</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="page">
+        <div class="card">
+          <h2 class="section-title">Мүлік каталогы</h2>
+
+          <div class="filter-box">
+            <input id="searchInput" class="form-control" placeholder="Объект атауы немесе аудан бойынша іздеу">
+            <select id="typeFilter" class="form-control">
+              <option value="all">Барлығы</option>
+              <option value="Пәтер">Пәтер</option>
+              <option value="Үй">Үй</option>
+              <option value="Коммерциялық нысан">Коммерциялық нысан</option>
+            </select>
+            <select id="statusFilter" class="form-control">
+              <option value="all">Кез келген статус</option>
+              <option value="Сатылады">Сатылады</option>
+              <option value="Жалға беріледі">Жалға беріледі</option>
+              <option value="Коммерциялық нысан">Коммерциялық нысан</option>
+            </select>
+            <button class="btn btn-primary" onclick="filterProperties()">Іздеу</button>
+          </div>
+
+          <div class="grid grid-3" id="catalogList">
+            <div class="property-card" data-id="1" data-title="2 бөлмелі пәтер" data-type="Пәтер" data-status="Сатылады" data-address="Алматы, Алмалы ауданы" data-price="38 500 000 ₸" data-area="56 м²" data-rooms="2" data-desc="Жақсы жөндеуден өткен, қала орталығына жақын.">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Сатылады</div>
+                <div class="property-title">2 бөлмелі пәтер</div>
+                <p class="muted">Алматы, Алмалы ауданы • 56 м² • 2 бөлме</p>
+                <div class="price">38 500 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-light" onclick="addToFavorites(this)">Таңдаулыға қосу</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="property-card" data-id="2" data-title="Жеке тұрғын үй" data-type="Үй" data-status="Сатылады" data-address="Алматы, Наурызбай ауданы" data-price="74 000 000 ₸" data-area="142 м²" data-rooms="5" data-desc="Кең ауласы бар, отбасылық үй.">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Сатылады</div>
+                <div class="property-title">Жеке тұрғын үй</div>
+                <p class="muted">Алматы, Наурызбай ауданы • 142 м² • 5 бөлме</p>
+                <div class="price">74 000 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-light" onclick="addToFavorites(this)">Таңдаулыға қосу</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="property-card" data-id="3" data-title="Кеңсе ғимараты" data-type="Коммерциялық нысан" data-status="Коммерциялық нысан" data-address="Алматы, Медеу ауданы" data-price="95 000 000 ₸" data-area="180 м²" data-rooms="6" data-desc="Бизнеске арналған коммерциялық кеңістік.">
+              <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80" alt="">
+              <div class="property-body">
+                <div class="badge">Коммерциялық нысан</div>
+                <div class="property-title">Кеңсе ғимараты</div>
+                <p class="muted">Алматы, Медеу ауданы • 180 м² • 6 бөлме</p>
+                <div class="price">95 000 000 ₸</div>
+                <div class="property-actions">
+                  <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+                  <button class="btn btn-light" onclick="addToFavorites(this)">Таңдаулыға қосу</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" class="page">
+        <div class="grid grid-2">
+          <div class="card">
+            <img id="detailsImage" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" alt="" style="width:100%; height:360px; object-fit:cover; border-radius:18px; margin-bottom:18px;">
+            <div class="badge" id="detailsStatus">Сатылады</div>
+            <h2 class="section-title" id="detailsTitle">2 бөлмелі пәтер</h2>
+            <p class="muted" id="detailsInfo">Алматы, Алмалы ауданы • 56 м² • 2 бөлме</p>
+            <div class="price" id="detailsPrice">38 500 000 ₸</div>
+            <p class="muted" id="detailsDesc" style="margin-top:14px;">
+              Жақсы жөндеуден өткен, қала орталығына жақын.
+            </p>
+            <div class="property-actions">
+              <button class="btn btn-light" onclick="addCurrentToFavorites()">Таңдаулыға қосу</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Өтінім қалдыру</h2>
+
+            <div class="form-group">
+              <label>Аты-жөні</label>
+              <input id="requestName" class="form-control" placeholder="Аты-жөніңіз">
+            </div>
+
+            <div class="form-group">
+              <label>Телефон</label>
+              <input id="requestPhone" class="form-control" placeholder="+7 777 000 00 00">
+            </div>
+
+            <div class="form-group">
+              <label>Хабарлама</label>
+              <textarea id="requestMessage" class="form-control" placeholder="Қосымша сұрағыңызды жазыңыз"></textarea>
+            </div>
+
+            <button class="btn btn-warning" onclick="submitRequest()">
+              Өтінім беру
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="favorites" class="page">
+        <div class="card">
+          <h2 class="section-title">Таңдаулы мүліктер</h2>
+          <div class="grid grid-3" id="favoritesList">
+            <p class="muted" id="emptyFavorites">Әзірге таңдаулы мүліктер жоқ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="applications" class="page">
+        <div class="card">
+          <h2 class="section-title">Менің өтінімдерім</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Объект</th>
+                <th>Күні</th>
+                <th>Телефон</th>
+                <th>Статус</th>
+                <th>Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsTable">
+              <tr id="emptyApplicationsRow">
+                <td colspan="5" class="muted">Әзірге өтінімдер жоқ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="card">
+          <div class="profile-box">
+            <div style="text-align:center;">
+              <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="">
+            </div>
+            <div>
+              <h2 class="section-title">Қолданушы профилі</h2>
+              <p class="muted" style="margin-bottom:10px;">Аты-жөні: <b id="profileUserName">Қолданушы</b></p>
+              <p class="muted" style="margin-bottom:10px;">Email: <b id="profileUserEmail">user@mail.kz</b></p>
+              <p class="muted" style="margin-bottom:10px;">Рөлі: <b>Пайдаланушы</b></p>
+              <p class="muted" style="margin-bottom:10px;">Соңғы кіру: <b>09.04.2026 18:40</b></p>
+              <p class="muted">Қол жеткізу деңгейі: <b>Жеке кабинет</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Ақпарат</h3>
+      <p id="modalBody"></p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="closeModal()">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="requestsList"></div>
+
+  <script>
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || 'request_failed');
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    function formatPriceKzt(price) {
+      const n = Number(price);
+      if (!Number.isFinite(n)) return String(price || '');
+      return n.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+    }
+
+    function renderCatalog(items) {
+      const container = document.getElementById('catalogList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        container.innerHTML = '<p class="muted">Сәйкес объектілер табылмады.</p>';
+        return;
+      }
+
+      items.forEach((p) => {
+        const img = (p.images && p.images[0]) ? p.images[0] : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80';
+        const areaTxt = p.area_m2 ? `${p.area_m2} м²` : '';
+        const roomsTxt = p.rooms ? `${p.rooms} бөлме` : '';
+        const info = [p.address || '', areaTxt, roomsTxt].filter(Boolean).join(' • ');
+        const priceTxt = formatPriceKzt(p.price);
+
+        const card = document.createElement('div');
+        card.className = 'property-card';
+        card.dataset.id = p.id;
+        card.dataset.title = p.title || '';
+        card.dataset.type = p.type || '';
+        card.dataset.status = p.status || '';
+        card.dataset.address = p.address || '';
+        card.dataset.price = priceTxt;
+        card.dataset.area = areaTxt;
+        card.dataset.rooms = String(p.rooms || '');
+        card.dataset.desc = p.description || '';
+        card.innerHTML = `
+          <img src="${img}" alt="">
+          <div class="property-body">
+            <div class="badge">${p.status || ''}</div>
+            <div class="property-title">${p.title || ''}</div>
+            <p class="muted">${info}</p>
+            <div class="price">${priceTxt}</div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick="openDetailsFromCard(this)">Толық көру</button>
+              <button class="btn btn-light" onclick="addToFavorites(this)">Таңдаулыға қосу</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function loadCatalog() {
+      const search = document.getElementById('searchInput')?.value?.trim() || '';
+      const type = document.getElementById('typeFilter')?.value || 'all';
+      const status = document.getElementById('statusFilter')?.value || 'all';
+
+      const params = new URLSearchParams();
+      if (search) params.set('q', search);
+      if (type && type !== 'all') params.set('type', type);
+      if (status && status !== 'all') params.set('status', status);
+
+      api('/api/properties?' + params.toString())
+        .then(({ items }) => renderCatalog(items || []))
+        .catch(() => {
+          const container = document.getElementById('catalogList');
+          if (container) container.innerHTML = '<p class="muted">Каталогты жүктеу сәтсіз.</p>';
+        });
+    }
+
+    async function requireUser() {
+      const { user } = await api('/api/me');
+      if (!user || user.role !== 'user') {
+        window.location.href = 'guest.html';
+        return null;
+      }
+      return user;
+    }
+
+    let currentProperty = {
+      id: 1,
+      title: "2 бөлмелі пәтер",
+      type: "Пәтер",
+      status: "Сатылады",
+      address: "Алматы, Алмалы ауданы",
+      price: "38 500 000 ₸",
+      area: "56 м²",
+      rooms: "2",
+      desc: "Жақсы жөндеуден өткен, қала орталығына жақын.",
+      image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+    };
+
+    let favorites = [];
+    let applications = [];
+
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.menu button').forEach(button => button.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      closeProfileMenu();
+    }
+
+    function showPageByIndex(pageId, menuIndex) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.menu button').forEach(button => button.classList.remove('active'));
+      if (document.querySelectorAll('.menu button')[menuIndex]) {
+        document.querySelectorAll('.menu button')[menuIndex].classList.add('active');
+      }
+
+      closeProfileMenu();
+    }
+
+    function showProfilePage() {
+      showPageByIndex('profile', 5);
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById('profileMenu').classList.toggle('show');
+    }
+
+    function closeProfileMenu() {
+      document.getElementById('profileMenu').classList.remove('show');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+    }
+
+    function openDetailsFromCard(button) {
+      const card = button.closest('.property-card');
+
+      currentProperty = {
+        id: card.dataset.id,
+        title: card.dataset.title,
+        type: card.dataset.type,
+        status: card.dataset.status,
+        address: card.dataset.address,
+        price: card.dataset.price,
+        area: card.dataset.area,
+        rooms: card.dataset.rooms,
+        desc: card.dataset.desc,
+        image: card.querySelector('img').src
+      };
+
+      document.getElementById('detailsImage').src = currentProperty.image;
+      document.getElementById('detailsStatus').textContent = currentProperty.status;
+      document.getElementById('detailsTitle').textContent = currentProperty.title;
+      document.getElementById('detailsInfo').textContent = `${currentProperty.address} • ${currentProperty.area} • ${currentProperty.rooms} бөлме`;
+      document.getElementById('detailsPrice').textContent = currentProperty.price;
+      document.getElementById('detailsDesc').textContent = currentProperty.desc;
+
+      if (currentProperty.id) {
+        api(`/api/properties/${currentProperty.id}/view`, { method: 'POST' }).catch(() => {});
+      }
+      showPageByIndex('details', 2);
+    }
+
+    function addToFavorites(button) {
+      const card = button.closest('.property-card');
+      const id = String(card.dataset.id);
+      api(`/api/favorites/${id}`, { method: 'POST' })
+        .then(() => api('/api/favorites'))
+        .then(({ items }) => {
+          favorites = items || [];
+          renderFavorites();
+          updateCounters();
+          showToast('Объект таңдаулыларға қосылды');
+        })
+        .catch(() => showToast('Таңдаулыға қосу сәтсіз'));
+    }
+
+    function addCurrentToFavorites() {
+      api(`/api/favorites/${String(currentProperty.id)}`, { method: 'POST' })
+        .then(() => api('/api/favorites'))
+        .then(({ items }) => {
+          favorites = items || [];
+          renderFavorites();
+          updateCounters();
+          showToast('Объект таңдаулыларға қосылды');
+        })
+        .catch(() => showToast('Таңдаулыға қосу сәтсіз'));
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById('favoritesList');
+      container.innerHTML = '';
+
+      if (favorites.length === 0) {
+        container.innerHTML = '<p class="muted" id="emptyFavorites">Әзірге таңдаулы мүліктер жоқ.</p>';
+        return;
+      }
+
+      favorites.forEach(item => {
+        const image = (item.images && item.images[0]) ? item.images[0] : (item.image || '');
+        const areaTxt = item.area_m2 ? `${item.area_m2} м²` : (item.area || '');
+        const roomsTxt = item.rooms ? `${item.rooms} бөлме` : '';
+        const priceTxt = typeof item.price === 'number'
+          ? `${item.price.toLocaleString('ru-RU').replace(/,/g, ' ')} ₸`
+          : (item.price || '');
+        const card = document.createElement('div');
+        card.className = 'property-card';
+        card.innerHTML = `
+          <img src="${image}" alt="">
+          <div class="property-body">
+            <div class="badge">${item.status}</div>
+            <div class="property-title">${item.title}</div>
+            <p class="muted">${item.address} • ${areaTxt} • ${roomsTxt}</p>
+            <div class="price">${priceTxt}</div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick='openFavoriteDetails(${JSON.stringify(item)})'>Толық көру</button>
+              <button class="btn btn-danger" onclick="removeFavorite('${item.id}')">Өшіру</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openFavoriteDetails(item) {
+      currentProperty = {
+        id: item.id,
+        title: item.title,
+        type: item.type,
+        status: item.status,
+        address: item.address,
+        price: typeof item.price === 'number' ? `${item.price.toLocaleString('ru-RU').replace(/,/g, ' ')} ₸` : item.price,
+        area: item.area_m2 ? `${item.area_m2} м²` : item.area,
+        rooms: String(item.rooms || ''),
+        desc: item.description || item.desc || '',
+        image: (item.images && item.images[0]) ? item.images[0] : item.image
+      };
+
+      document.getElementById('detailsImage').src = currentProperty.image;
+      document.getElementById('detailsStatus').textContent = currentProperty.status;
+      document.getElementById('detailsTitle').textContent = currentProperty.title;
+      document.getElementById('detailsInfo').textContent = `${currentProperty.address} • ${currentProperty.area} • ${currentProperty.rooms} бөлме`;
+      document.getElementById('detailsPrice').textContent = currentProperty.price;
+      document.getElementById('detailsDesc').textContent = currentProperty.desc;
+
+      showPageByIndex('details', 2);
+    }
+
+    function removeFavorite(id) {
+      api(`/api/favorites/${id}`, { method: 'DELETE' })
+        .then(() => api('/api/favorites'))
+        .then(({ items }) => {
+          favorites = items || [];
+          renderFavorites();
+          updateCounters();
+          showToast('Таңдаулыдан өшірілді');
+        })
+        .catch(() => showToast('Таңдаулыдан өшіру сәтсіз'));
+    }
+
+    function submitRequest() {
+      const name = document.getElementById('requestName').value.trim();
+      const phone = document.getElementById('requestPhone').value.trim();
+      const message = document.getElementById('requestMessage').value.trim();
+
+      if (!name || !phone) {
+        showToast('Аты-жөні мен телефонды толтырыңыз');
+        return;
+      }
+
+      const today = new Date();
+      const date = `${String(today.getDate()).padStart(2, '0')}.${String(today.getMonth() + 1).padStart(2, '0')}.${today.getFullYear()}`;
+
+      api('/api/requests', {
+        method: 'POST',
+        body: JSON.stringify({
+          property_id: String(currentProperty.id),
+          property_title: String(currentProperty.title || ''),
+          phone,
+          message,
+          date,
+          name
+        })
+      })
+        .then(() => api('/api/requests/mine'))
+        .then(({ items }) => {
+          applications = items || [];
+          renderApplications();
+          updateCounters();
+
+          document.getElementById('requestName').value = '';
+          document.getElementById('requestPhone').value = '';
+          document.getElementById('requestMessage').value = '';
+
+          showToast('Өтінім сәтті жіберілді');
+          showPageByIndex('applications', 4);
+        })
+        .catch(() => showToast('Өтінім жіберу сәтсіз'));
+    }
+
+    function renderApplications() {
+      const table = document.getElementById('applicationsTable');
+      table.innerHTML = '';
+
+      if (applications.length === 0) {
+        table.innerHTML = `<tr id="emptyApplicationsRow"><td colspan="5" class="muted">Әзірге өтінімдер жоқ.</td></tr>`;
+        return;
+      }
+
+      applications.forEach((app, index) => {
+        const propertyTitle = app.property_title || app.property || '-';
+        const date = app.date || '-';
+        const phone = app.phone || '-';
+        const status = app.status || 'Қаралуда';
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${propertyTitle}</td>
+          <td>${date}</td>
+          <td>${phone}</td>
+          <td><span class="status-pill status-review">${status}</span></td>
+          <td><button class="btn btn-light" onclick="viewApplication(${index})">Қарау</button></td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    function viewApplication(index) {
+      const app = applications[index];
+      const propertyTitle = app.property_title || app.property || '-';
+      openModal(
+        'Өтінім туралы ақпарат',
+        `Объект: ${propertyTitle}<br>Күні: ${app.date || '-'}<br>Телефон: ${app.phone || '-'}<br>Статус: ${app.status || '-'}<br>Хабарлама: ${app.message || 'Жоқ'}`
+      );
+    }
+
+    function updateCounters() {
+      document.getElementById('favCount').textContent = favorites.length;
+      document.getElementById('appCount').textContent = applications.length;
+    }
+
+    function filterProperties() {
+      loadCatalog();
+      showToast('Іздеу нәтижелері жаңартылды');
+    }
+
+    function logout() {
+      api('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      showToast('Жүйеден шықтыңыз');
+      setTimeout(() => (window.location.href = 'guest.html'), 500);
+    }
+
+    window.onload = function () {
+      requireUser()
+        .then((user) => {
+          if (!user) return;
+          document.getElementById('sidebarUserName').textContent = user.name || 'Қолданушы';
+          document.getElementById('topUserName').textContent = user.name || 'Қолданушы';
+          document.getElementById('profileUserName').textContent = user.name || 'Қолданушы';
+          document.getElementById('profileUserEmail').textContent = user.email || 'user@mail.kz';
+
+          return api('/api/requests/mine');
+        })
+        .then((resp) => {
+          if (!resp) return;
+          applications = resp.items || [];
+          renderApplications();
+          return api('/api/favorites');
+        })
+        .then((favResp) => {
+          if (!favResp) return;
+          favorites = favResp.items || [];
+          renderFavorites();
+          updateCounters();
+          loadCatalog();
+        })
+        .catch(() => {
+          window.location.href = 'guest.html';
+        });
+    };
+
+    document.getElementById('modalBackdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('click', function(e) {
+      const trigger = document.querySelector('.profile-trigger');
+      const menu = document.getElementById('profileMenu');
+      if (trigger && menu && !trigger.contains(e.target) && !menu.contains(e.target)) {
+        closeProfileMenu();
+      }
+    });
+
+  </script>
+</body>
+</html>
